@@ -27,7 +27,26 @@ _any hyperlinks on the weeks direct to a recording, uploaded on youtube, going t
   - notes on functions: injectivity, surjectivity and bijectivity, and also cardinality
   - notes on induction: strong, weak, structural
     - notes that the meeting with induction had some mock exam questions at the end, which is why the end looks weird.
-
+- week 6-7 (*haha*)
+  - week 7 notes **ARE NOT CLEANED YET**
+  - reviewed decision maths exam question (NOT INCLUDED YET)
+  - notes on haskell
+    - basics
+    - guards, if statements, pattern matching
+    - partial application
+    - currying
+    - infix prefix notation
+    - lists, ranges and list comprehension
+    - structural induction
+    - types and type classes
+    - sorting algorithms
+      - quicksort
+      - merge sort
+      - selection sort
+      - insertion sort
+    - tuples
+    - where, let, and case of
+- week 8 will be on higher order functions and user defined types, stay tuned!!
 
 ## contributions:
 PLEASE if you see anything wrong, weird, or missing, TELL ME!!! this can be through DMs, Issues, or whatevadafak!!!
