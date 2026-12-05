@@ -46,7 +46,10 @@ _any hyperlinks on the weeks direct to a recording, uploaded on youtube, going t
       - insertion sort
     - tuples
     - where, let, and case of
-- week 8 will be on higher order functions and user defined types, stay tuned!!
+- week 8 (not cleaned)
+  - basics review
+  - higher order functions
+  - abstract data types introduction
 
 ## contributions:
 PLEASE if you see anything wrong, weird, or missing, TELL ME!!! this can be through DMs, Issues, or whatevadafak!!!

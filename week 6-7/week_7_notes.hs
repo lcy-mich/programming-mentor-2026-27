@@ -141,6 +141,8 @@ mergesort' xs = merge' (mergesort' (takeHalf xs)) (mergesort' (dropHalf xs))
 -- splits sorted section and unsorted section, ascending order
 -- picks the maximum from unsorted section, and put to the head in sorted section
 -- maximum [a] -> maximum element a in the list
+
+-- no good
 selectionsort :: Ord a => [a] -> [a]
 selectionsort [] = []
 selectionsort [x] = [x]
