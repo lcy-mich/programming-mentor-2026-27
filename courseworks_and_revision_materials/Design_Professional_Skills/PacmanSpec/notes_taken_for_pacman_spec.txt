@@ -1,0 +1,130 @@
+semantics
+understand context (existing internet transport protocols and existing game model) 
+(some stuff u dont need to mention)
+no need to specify how tcp (RFC 793) (big endian) and udp (RFC 768) works
+only specify how we use those 
+
+not writing specification of pac man game
+pac man game is fixed, shouldnt be changed
+
+what do msgs mean?
+how to interpret when they received?
+
+when to send msg?
+what does info in msg mean?
+
+what should the receipient do on receipt?
+
+pacman position updates need to be specified
+simplest way (every time screen is updated, send new position)
+very chatty, network is not perfect, jagged, elastic banding
+
+pacman position direction and speed
+self animation
+
+consider network misbehaviour
+
+udp, fast but can be lossy
+tcp, reliable but can be slow
+
+udp, mention how to handle loss packets
+tcp, mention how late messages are handled
+
+
+
+syntax
+
+how is info encoded?
+binary encoding
+datatype formatting (2 bytes, 4 bytes, little endian, big endian, signed or unsigned)
+
+
+
+textual encoding
+
+define a grammar
+inefficient
+
+
+additional info
+
+specify additional processing related to the protocol that isn't in the current code.
+explain how receiver deterrmines if a message is valid (ensuring received coordinate is within maze bounds)
+
+specify how received data is validated, ghost number 5 should be illegal etc.
+
+"ghost was eaten" is not valid message
+only "foreign pacman ate ghost" (only 12 possible messages instead of 13)
+
+
+
+when pacman is on other screen, local model needs to know what it can interact with
+at game start/restart, each side sends a copy of their own maze.
+game ships with three different mazes, but more can be added.
+mazes stored in each computer can be diff, so whole maze is sent over
+player chooses maze by selecting -m maze num on cmd where mazenum is [0,2]
+if no maze num specified, it is chosen randomly
+
+maze sent includes location of all food and powerpills
+
+model running on local computer keeps two mazes in memory, local one and remote one.
+
+for sake of keeping copies synced, each side continuously informs the other of actions
+
+
+actions include
+pac man moving (position, direction and speed)
+local ghosts moving
+ghost changing state
+eating food/ powerpills
+ghost getting eaten
+player dying
+
+on receipt of actions, local computer updates relevant stored maze, local or foreign depending on if action is from foreign pacman coming into our maze or from remote pacman in their own maze
+
+pacman arrived message is sent when our pacman visits
+when pacman moves, computer sends pacman update to other player
+gives location direction and speed.
+sents it even if pacman isnt away
+
+eating food or power pills is detected locally
+sends eat update message to remote computer
+
+even when pacman is away, food eating is handled locally
+
+computers also send ghost update whenever local ghosts move, giving position, direction and speed, and mode of all ghosts
+mode like FRIGHTEN
+
+receiving mode of ghost from ghost update, updates local model of remote ghosts to determine if eaten or killed
+
+if model detects our pacman ate a remote ghost, when it was frightened, it sends foreign pacman at ghost message
+
+if model detects away pacman was killed by remote ghost, it sends a foreign pacman died
+
+if model detects away pacman went through tunnel, it becomes local, and sends foreign pacman left message.
+remote side now stops displaying pacman on main screen and show it on remote screen if enabled
+
+some events forcibly send away pacman home, like on level completion, pacman go home message is sent, and resets pacman to local and sends foreign pacman left
+
+when pacman score changes, score update message is sent
+
+local gameboard has states
+defined in GameMode in pa_model.py
+STARTUP
+CHASE
+FRIGHTEN
+GAME_OVER
+NEXT_LEVEL_WAIT
+READY_TO_RESTART
+
+state changes are sent through status update messages
+
+gameplay happens only in chase and frighten states
+
+on last life lost, losing player sends game over state update message, other computer also goes to game over
+from game over, if player press r, state goes to ready to restart.
+game restarts when other player also sends ready to restart update
+
+when level is cleared, state goes to next level wait
+
+
