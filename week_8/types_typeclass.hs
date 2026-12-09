@@ -1,3 +1,4 @@
+import Prelude hiding ((==), (/=))
 
 data TrafficLights = Red | Yellow | Green
 
@@ -24,3 +25,22 @@ data IntVector = IntVector Int Int deriving Show
 (&) :: Int -> IntVector -> IntVector
 x & (IntVector y z) = IntVector (x*y) (x*z)
 
+data HomeTypes = Bungalow | SemiDetached | Detached | Maisonette | Flat
+
+instance Show HomeTypes where
+  show Bungalow = "No second floor!"
+  show SemiDetached = "So many friends around!!"
+  show Detached = "So lonely :<"
+  show Maisonette = "Ooo people"
+  show Flat = "It is the drop of water in the deep blue which feels the most alone"
+
+-- minimal definition, as only one case has to be defined in instance
+class Eqq a where
+  (==) :: a -> a -> Bool
+  x == y = not (x /= y)
+  (/=) :: a -> a -> Bool
+  x /= y = not (x == y)
+
+instance Eqq HomeTypes where
+  Bungalow == Bungalow = True
+  SemiDetached == SemiDetached = True
