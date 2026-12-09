@@ -717,3 +717,10 @@ mergesort' xs = merge' (mergesort' left) (mergesort' right)
 -- never reach the base case, and thus loop forever, which is a no no!!!
 
 
+-- HASKELL PREDICATES
+
+-- are just haskell functions that return a boolean!!
+-- it's the same idea as predicates in discrete maths/ logic
+
+-- these are used sometimes to help test for correctness
+-- in haskell functions
