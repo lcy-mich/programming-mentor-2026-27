@@ -680,3 +680,40 @@ mergesort' [x] = [x] -- this is necessary as we want it
 mergesort' xs = merge' (mergesort' left) (mergesort' right)
   where
     (left, right) = splitAt'' (length' xs `div` 2) xs
+
+
+-- CORRECTNESS!!
+
+-- Hoare Triples are strings of three parts
+-- {Precondition} Program {Postcondition}
+
+-- preconditions are just logical formulae
+-- that describe the initial constraints
+-- on the function/ program's parameters/ inputs
+
+-- program is just the program/ function itself
+
+-- postconditions are just logical formulae
+-- that describe the final constraints
+-- on the function/ program's output!
+
+-- basically, if all inputs satisfy the precondition
+-- and all outputs satisfy the post condition
+
+-- then your program is correct!
+
+-- for correctness of recursive functions
+-- you also need to consider a recursive variant!!
+
+-- a recursive variant is just a part of your code
+-- that uses the function's parameters,
+-- and 'shrinks' per recursive call
+
+-- this is to ensure your recursive function
+-- eventually converges to the base case.
+
+-- if a recursive function does not have a recursive variant
+-- you would see how the recursive function would
+-- never reach the base case, and thus loop forever, which is a no no!!!
+
+
