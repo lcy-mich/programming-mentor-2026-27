@@ -30,6 +30,13 @@
 -- - Type synonyms
 -- - Recursive Data Structures
 
+-- I understand that these notes at the start will seem quite
+-- disorganised, as topics switch from place to place
+-- but the hope is that I'll first lead in with some
+-- pre-requisite knowledge
+-- and we'll slowly work into more example/ practice based
+-- learning, as you gain tools to be able to work
+-- on them without too much issue.
 
 -- CURRYING
 -- Currying you guys should all have seen.
@@ -137,5 +144,276 @@ subtractBy10 = subtract' 10
 -- because of lazy evaluation, this is perfectly usable, in fact this is
 -- quite useful!!
 
--- say we want to get the first pythagorean triple that adds up to be greater than 10000
+-- say we want to get the first pythagorean triple that adds up to be greater than 100
 -- we can use list comprehension and infinite lists
+
+pythTripleSumLargerThan100 :: (Int, Int, Int)
+pythTripleSumLargerThan100 = head [(x,y,z) | x <- [1..], y<-[1..x], z<-[1..y], y^2 + z^2 == x^2, x+y+z > 100]
+
+-- here we have to be careful, as x is infinite, we have to be sure y and z are not
+-- as this list comprehension works like nested loops,
+-- if the inner loops never end, the outer loop never steps
+-- so we'd have an issue like x never being 1.
+
+
+-- TAIL AND NON-TAIL RECURSION
+
+-- there are two types of recursion to consider
+-- tail and non-tail recursion
+
+-- non-tail recursion is when there IS computation done ONTO the recursive call
+-- in the recursive step
+
+-- tail recursion is when there IS NO computation done ONTO the recursive call
+-- in the recursive step, only computation on the PARAMETERS of the recursive call
+-- itself
+
+-- the idea is, with non-tail recursion, after you reach the base case
+-- the recursion has to go back up each recursive step
+-- to do the extra computation, like a ladder, after you climbed
+-- down to reach the base case
+-- you have to go back up, with the base case, in order to get
+-- the other values in each rung, in order to calculate
+-- the final output
+
+-- with tail recursion
+-- the idea is, the second you reach the base case
+-- your final value is already available to return immediately.
+
+-- in that way, tail recursion is a little more efficient than non-tail.
+
+-- non-tail recursion can be very nicely turned into tail recursion
+-- through the use of an extra parameter, known as the accumulator
+-- the accumulator serves as a sort of memory
+-- which allows each recursive call's computation
+-- to propagate down, which solves the issue of having to wind
+-- back up once we reach the base case, as with non-tail recursion
+
+-- this may be more easy to understand with examples
+
+-- is the following non-tail or tail recursion?
+
+fib :: Int -> Int
+fib 0 = 1
+fib 1 = 1
+fib n = fib (n-1) + fib (n-2)
+
+-- it's non-tail recursion!!
+-- why? because fib (n-1) has computation (+ fib (n-2))
+-- done on it.
+
+-- is the following non-tail or tail recursion??
+
+length' :: [a] -> Int
+length' [] = 0
+length' (x:xs) = 1 + length' xs
+
+-- non-tail!! why??
+-- its cus you're doing computation (1 +) on the recursive call (length' xs)!!
+
+-- is the following tail or non-tail recursion?
+
+fib' :: Int -> Int
+fib' n = fib_helper n 1 1
+  where
+    fib_helper :: Int -> Int -> Int -> Int
+    fib_helper 0 a _ = a
+    fib_helper n a b = fib_helper (n-1) (a+b) a
+
+-- its tail!! here you can see, i used a helper function, in order to keep
+-- the original function signature, while still being able
+-- to convert the function into tail recursion through the use
+-- of an accumulating parameter.
+
+-- is the following tail or non-tail recursion?
+
+length'' :: [a] -> Int
+length'' = length_helper 0
+  where
+    length_helper acc [] = acc
+    length_helper acc (x:xs) = length_helper (acc+1) xs
+
+-- its tail!!
+
+-- is the following tail or non-tail recursion??
+
+reverse' :: [a] -> [a]
+reverse' [] = []
+reverse' (x:xs) = reverse' xs ++ [x]
+
+-- its non-tail!!
+
+-- is the following tail or non-tail recursion?
+
+(+-+) :: [a] -> [a] -> [a]
+[] +-+ ys = ys
+xs +-+ [] = xs
+(x:xs) +-+ ys = x : (xs +-+ ys)
+
+-- its non-tail!! can you see how its non-tail, and what standard library function
+-- this is actually trying to copy? (hint, it starts with + and ends with +)
+
+-- (ok i wont have you guys guess, its ++ aka list append)
+
+-- can you implement the following function into a tail recursive function?
+
+factorial :: Int -> Int
+factorial 0 = 1
+factorial n = factorial n * factorial (n-1)
+
+-- note, i want the final function to have the exact same function signature
+-- with the difference only being the name (factorial' instead of factorial)
+
+-- working area (the answer is at the bottom)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-- ok i trust you've made your best attempt
+-- and or possibly succeeded!
+-- the implementation i've gone for is the following
+
+factorial'' :: Int -> Int
+factorial'' n = fact_helper n 1
+  where
+    fact_helper 0 acc = acc
+    fact_helper n acc = fact_helper (n-1) (acc*n)
+
+-- you can notice in tail recursion, our recursive calls
+-- ALWAYS decreases/ shrinks the inputs of the function
+-- (the parameters converge towards the base case)
+-- and once base case is reached, the result is flushed
+-- in the form of the accumulator parameter
+
+
+
+-- SORTING ALGORITHMS
+
+-- okay now we quickly go through to different sorting algorithms that are good to
+-- practice implementing
+
+-- Selection sort!!
+
+-- selection sort works like so
+-- we split the list into a 'sorted' part
+-- and an 'unsorted' part
+
+-- with each sorting step, we SELECT the next element from
+-- the unsorted part thats
+-- either the smallest element or largest element
+-- depending on if the order is descending or ascending,
+-- and add it onto the sorted part of the list.
+-- making sure we remove it from the unsorted list
+
+-- please attempt to implement the sorting algo in ascending order!!
+-- you may skip to the answer if you really really cannot
+-- figure it out! as solving this is a good practice
+-- to see if you're comfortable with recursion
+
+-- please remember, you're able to use helper functions
+-- alongside with any solution method you want
+-- the answer is just one example, but theres many ways of solving
+-- the same question!!
+
+-- working space!!
+-- the type signature is provided for u this time round! (lucky you!!)
+
+
+-- selectionsort :: Ord a => [a] -> [a]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-- answers!
+
+selectionsort' :: Ord a => [a] -> [a]
+selectionsort' [] = []
+selectionsort' xs = smallest : selectionsort' (delete smallest xs)
+  where
+    smallest = minimum xs
+    delete x (y:ys)
+      | x /= y = y: delete x ys
+      | otherwise = ys
+    
+-- this implementation reads super easily right?
+-- where selection sort is just
+-- the smallest element of the list, concatenated to a sorted list
+
+-- super interesting right??
+
+-- notice how we used our own function, as if it already works in
+-- the recursive step! this is similar to how in proof by induction
+-- we're able to use an assumption (the inductive hypothesis)
+-- in our recursive step itself!
+
+-- okay, now lets try something else, with a little less help
+-- this time
+
+-- insertion sort!
+
+-- insertion sort, like selection sort, has a 'sorted' part
+-- and an 'unsorted' part.
+-- the next element of the unsorted part
+-- gets 'inserted' into the correct spot in the sorted part!
+
+-- until you reach the end of the list, and everything sorted!
+
+-- work space!! (good luck! try thinking of having more helper functions like before)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-- solution!!
+
