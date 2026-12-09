@@ -433,3 +433,250 @@ insertionsort' (x:xs) = insert x (insertionsort' xs)
 -- the 'unsorted part'
 -- into the sorted part (insertionsort' xs)
 
+-- now onto quicksort!!!
+
+-- this should start being a lot more easier to think of now!
+
+-- quicksort works as so,
+-- you pick an element as a pivot, which can be any element from the list.
+-- and left of the pivot, you place all elements either smaller than or equal
+-- to the pivot, and right of the pivot, you place all the rest of the elements
+-- of course that is for ascending order, if it was descending you'd put the 
+-- greater elements on the left and vice versa
+-- you then sort both sides of the pivot using what we just did above
+
+-- in that way, you place the pivot in between, two sorted lists
+-- where the left sorted list is always smaller than or equal the pivot
+-- and right sorted list, always greater
+
+-- workspace (now implement it!!)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-- solution!!
+
+-- okay, this implementation is
+-- actually really really simple
+-- as you're literally translating one to one what the english
+-- instructions are telling you
+
+quicksort' :: Ord a => [a] -> [a]
+-- first for some base cases
+quicksort' [] = []
+-- now for the magic!
+quicksort' (x:xs) = quicksort' [y | y <- xs, y <= x] ++ [x] ++ quicksort' [y | y <- xs, y > x]
+-- of course we can make this much more readable, by using
+-- where clauses, but essentially this recursive step is exactly how we
+-- defined quicksort in english!
+-- we're putting the pivot, in between two lists, where left is smaller than or equal the pivot
+-- and right is larger than the pivot. with both sides also being sorted!
+
+
+-- ok, now for something scarier!!
+-- mergesort!!
+
+-- before implementing mergesort
+-- I want you to implement the merge function, which will be used as
+-- a helper function!!
+
+-- merge, takes in two SORTED lists, and merges them into a single SORTED list
+-- please when implementing it, use the fact that the two parameter lists
+-- are already assumed to be SORTED
+
+-- work space!!
+
+-- merge :: Ord a => [a] -> [a] -> [a]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-- ok, so now for your solution!!
+
+merge' :: Ord a => [a] -> [a] -> [a]
+merge' [] ys = ys
+merge' xs [] = xs
+merge' (x:xs) (y:ys)
+  | x <= y = x : merge' xs (y:ys)
+  | otherwise = y : merge' (x:xs) ys
+
+-- now with merge, i want to introduce the splitAt standard library function
+-- splitAt has the function signature of
+-- splitAt :: Int -> [a] -> ([a], [a])
+
+-- splitAt takes an index, and a list, and returns a tuple
+-- of the original list split at the index
+
+-- so something like splitAt 3 [1,2,3,4,5]
+-- returns ([1,2,3], [4,5])
+
+-- there are also two other standard library functions
+-- take and drop!
+
+-- take has the function signature
+-- take :: Int -> [a] -> [a]
+
+-- drop has the function signature
+-- drop :: Int -> [a] -> [a]
+
+-- where take, takes an amount, and a list
+-- and returns that amount of elements from the list
+-- so take 3 [1,2,3,4] returns [1,2,3]
+
+-- and drop, takes an amount and a list
+-- and returns a list, with an amount of elements
+-- dropped from the start
+-- so drop 3 [1,2,3,4] returns [4]
+
+-- now for the big challenge!
+
+-- please implement
+-- take'
+-- drop'
+-- and splitAt'
+
+-- after you've defined take' and drop'
+-- you may use these in splitAt' if you wish.
+
+-- btw, if take or drop has a number greater than the amount of elements in the list
+-- its all good to just return the entire list/ empty list
+
+-- workspace (good luck!!)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-- solutions!!
+
+take'' :: Int -> [a] -> [a]
+take'' 0 _ = [] --  on implementation, be real careful
+take'' _ [] = [] -- about your base cases!!
+take'' x (y:ys) = y : take'' (x-1) ys
+
+drop'' :: Int -> [a] -> [a]
+drop'' 0 xs = xs
+drop'' n (x:xs) = drop'' (n-1) xs
+
+splitAt'' :: Int -> [a] -> ([a], [a])
+splitAt'' n xs = (take'' n xs, drop'' n xs)
+
+-- you can see how nice splitAt becomes with the 
+-- take and drop functions used as helper functions!!
+
+-- ok now for mergesort!! the monster!!
+
+-- mergesort goes like this:
+-- mergesort, splits up the list by half, and half, and half
+-- until each of the split up lists contain only a single element!!
+
+-- and then you take two lists, and merge them!!
+-- (as a single element list is sorted by default!)
+
+-- until you've merged them all, and return a single, sorted list!!
+
+-- okay! now implement!!!
+
+-- (feel free to use the helper functions we've defined prior!)
+-- (be sure to look at the assumptions of each)
+-- (of your helper functions if you used them!)
+
+-- workspace
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-- solution!
+-- we'll be using our helper functions we've defined at the start!
+
+mergesort' :: Ord a => [a] -> [a]
+mergesort' [] = []
+mergesort' [x] = [x] -- this is necessary as we want it
+-- to stop splitting at single element lists!!
+mergesort' xs = merge' (mergesort' left) (mergesort' right)
+  where
+    (left, right) = splitAt'' (length' xs `div` 2) xs
