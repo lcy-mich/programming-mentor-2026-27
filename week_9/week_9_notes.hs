@@ -395,6 +395,8 @@ selectionsort' xs = smallest : selectionsort' (delete smallest xs)
 
 -- until you reach the end of the list, and everything sorted!
 
+-- please implement this for ascending order!
+
 -- work space!! (good luck! try thinking of having more helper functions like before)
 
 
@@ -416,4 +418,18 @@ selectionsort' xs = smallest : selectionsort' (delete smallest xs)
 
 
 -- solution!!
+
+insertionsort' :: Ord a => [a] -> [a]
+insertionsort' [] = []
+insertionsort' (x:xs) = insert x (insertionsort' xs)
+  where
+    insert x [] = [x]
+    insert x (y:ys) -- we can assume xs is sorted, as we pass in a sorted list
+      | x >= y = y : insert x ys
+      | otherwise = x : y : ys
+
+-- here we defined a separate helper function called insert
+-- and all we're doing is inserting x, which is from
+-- the 'unsorted part'
+-- into the sorted part (insertionsort' xs)
 
