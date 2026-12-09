@@ -4,7 +4,6 @@
 
 -- - Associativity and Currying
 -- - Partial Application
--- - List Comprehension (but crazier)
 -- - Lazy Evaluation
 -- - Tail Recursion vs Non-Tail Recursion
 -- - Sorting Algorithms
@@ -97,8 +96,8 @@ add x y = x + y
 -- so lets take a look at something like subtract instead of add
 -- the typing, with brackets look something like this
 
-subtract :: Num a => a -> (a -> a)
-subtract x y = x - y
+subtract' :: Num a => a -> (a -> a)
+subtract' x y = x - y
 
 -- where subtract is actually a function that takes in a single parameter
 -- and outputs another function, that takes in a single parameter
@@ -108,6 +107,17 @@ subtract x y = x - y
 -- we can give it just a single parameter
 
 subtractBy10 :: Num a => a -> a
-subtractBy10 y = substract 10 y
+subtractBy10 = subtract' 10
 
--- 
+-- now if we put a number into subtractBy10, we can use it like you'd expect
+
+-- subtractBy10 50 = 40
+
+-- this works because subtractBy10 is a function that takes in a single value and returns a value
+-- and subtract with 10 applied, returns a function that takes in a single value and returns a value
+
+-- this is the essence of partial applications, instead of having to define new functions
+-- we can just pass in less parameters than a function expects, and the returned value
+-- is just a function that expects the rest of the function
+
+
