@@ -5,6 +5,7 @@
 -- - Associativity and Currying
 -- - Partial Application
 -- - Lazy Evaluation
+--   - Infinite lists and list comprehension (crazier)
 -- - Tail Recursion vs Non-Tail Recursion
 -- - Sorting Algorithms
 --   - Selection
@@ -121,3 +122,20 @@ subtractBy10 = subtract' 10
 -- is just a function that expects the rest of the function
 
 
+-- LAZY EVALUATION
+
+-- in haskell, the way it evaluates functions is considered lazy
+
+-- because the second it knows it doesn't need to go any further
+-- it stops evaluating! work smarter not harder!!
+
+-- in this sense, we are able to utilise infinite data
+
+
+-- recall [1..], this gives us a list that counts up from 1 forever
+
+-- because of lazy evaluation, this is perfectly usable, in fact this is
+-- quite useful!!
+
+-- say we want to get the first pythagorean triple that adds up to be greater than 10000
+-- we can use list comprehension and infinite lists
